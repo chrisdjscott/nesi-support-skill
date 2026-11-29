@@ -43,7 +43,7 @@ Use `#!/bin/bash -e` so the job stops on the first failure (otherwise `sacct` ma
 
 | Directive | Example | Notes |
 | --- | --- | --- |
-| `--account` | `--account=nesi99991` | The project the work belongs to (required by the Acceptable Use Policy). Optional only if you are in one project. Ask the user rather than guess. |
+| `--account` | `--account=nesi99991` | The project the work belongs to (required by the Acceptable Use Policy). Optional only if you are in one project. |
 | `--job-name` | `--job-name=myjob` | Visible in `squeue`/`sacct`. |
 | `--time` | `--time=00-01:00:00` | Wall time. Shorter jobs queue faster (backfill). |
 | `--mem` | `--mem=4G` | Memory per node. Prefer this over `--mem-per-cpu` unless MPI with random placement. |
@@ -95,7 +95,7 @@ echo "This is job ${SLURM_JOB_ID}"
 EOF
 ```
 
-Do not poll `squeue` in a tight loop to wait for a job. Use `sbatch --wait`, `--dependency`, or `--mail-type`. If polling is unavoidable, leave about 60 s between `squeue --me` calls. Plain `squeue` lists every user's jobs; use `squeue --me`.
+Do not poll `squeue` in a tight loop to wait for a job. Use `sbatch --wait`, `--dependency`, or `--mail-type`. Plain `squeue` lists every user's jobs; use `squeue --me`.
 
 ## Job dependencies
 
@@ -152,11 +152,11 @@ Do not use it for:
 - regular or production work, or to make work start sooner;
 - tests that are a routine part of a workflow (e.g. a short check before every run);
 - jobs whose results nobody will look at immediately (overnight runs);
-- automated submission (scripts or agents that submit the next debug job);
+- automated submission (scripts that submit the next debug job);
 - idle interactive sessions, especially ones holding GPUs;
 - getting more time than one debug job allows (cancel and resubmit, splitting a run into debug-sized pieces, chaining debug jobs with `--dependency`). Use the normal QoS with checkpointing or an array.
 
-REANNZ monitors debug use (the limit went back from 2 h to 15 min in November 2026 after misuse, mostly by AI agents) and can revoke access, after which submissions fail with `Invalid qos specification`.
+REANNZ monitors debug use (the limit went back from 2 h to 15 min in November 2026 after misuse) and can revoke access, after which submissions fail with `Invalid qos specification`.
 
 ```sh
 sbatch --qos=debug --time=00:15:00 my_job.sl
@@ -255,7 +255,7 @@ Differences from cron:
 - Session environment variables are not passed. Load modules and set variables in the command or script.
 - `scancel` on an scron job also cancels all future runs.
 
-Use scron for genuinely periodic tasks, not to keep jobs permanently queued. An scron job that drives an AI agent counts as unsupervised agent use, which is not allowed without a service account (see `references/ai-agents.md`).
+Use scron for genuinely periodic tasks, not to keep jobs permanently queued.
 
 ## Best practice
 

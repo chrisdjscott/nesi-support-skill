@@ -57,11 +57,6 @@
   "docs/Software/Profiling_and_Debugging/",
   "docs/Getting_Started/Getting_Help/Job_Efficiency_Review.md",
 ]
-"references/ai-agents.md" = [
-  "docs/Software/AI_Agents/",
-  "docs/Announcements/AI_Agent_Rules.md",
-  "docs/Announcements/Debug_QoS_Change.md",
-]
 "references/software/index.md" = [
   "docs/Software/Available_Applications/",
 ]

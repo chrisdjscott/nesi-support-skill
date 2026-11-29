@@ -1,6 +1,6 @@
 ---
 name: nesi-hpc
-description: Run computational workloads on NeSI's Mahuika HPC cluster (operated by REANNZ). Covers SSH access, Slurm job submission, the module system, filesystems (/home, /nesi/project, /nesi/nobackup), GPU usage, parallel/MPI/OpenMP, Apptainer containers, debugging job efficiency, REANNZ rules for AI agents and coding assistants on the cluster, and per-application guides for 53 supported scientific packages. Use when a user asks how to submit a job to Mahuika, run software on NeSI, request GPUs, configure Slurm directives, manage storage on the cluster, run Claude Code or another agent on Mahuika, or troubleshoot HPC job failures (OOM kills, low priority, missing modules).
+description: Run computational workloads on NeSI's Mahuika HPC cluster (operated by REANNZ). Covers SSH access, Slurm job submission, the module system, filesystems (/home, /nesi/project, /nesi/nobackup), GPU usage, parallel/MPI/OpenMP, Apptainer containers, debugging job efficiency, and per-application guides for 53 supported scientific packages. Use when a user asks how to submit a job to Mahuika, run software on NeSI, request GPUs, configure Slurm directives, manage storage on the cluster, or troubleshoot HPC job failures (OOM kills, low priority, missing modules).
 ---
 
 # NeSI Mahuika HPC
@@ -13,8 +13,7 @@ Mahuika is a CPU+GPU HPC cluster run by REANNZ (formerly NeSI) for New Zealand r
 - **Submit a job**: `sbatch myjob.sl`. Monitor with `squeue --me`, inspect with `sacct -j <id>` and `seff <id>`.
 - **Load software**: `module spider <name>`, `module load <name>/<version>`.
 - **Store data**: `/home` (20 GB, backed up, no jobs), `/nesi/project/<code>` (~100 GB, persistent, backed up), `/nesi/nobackup/<code>` (~2 TB, scratch, auto-cleaned after 90 days), Freezer (long-term tape).
-- **Account**: every job needs `--account=<project_code>` (e.g. `nesi99991`). Ask the user which project; don't guess.
-- **Agents**: if you are running commands on Mahuika yourself, REANNZ agent rules apply (supervised only, poll `squeue --me` no faster than ~60 s, no tunnels, no debug QoS for routine work). Load `references/ai-agents.md` before acting.
+- **Account**: every job needs `--account=<project_code>` (e.g. `nesi99991`).
 
 ## Minimum-viable batch script
 
@@ -62,10 +61,6 @@ Load the matching reference file when the user's question lands in that area.
 ### Debugging and tuning
 
 - **`references/debugging-efficiency.md`**: `seff`, `sacct --format`, `htop` over SSH on running nodes, OOM kills, `slurmstepd: oom-kill`, common crash causes, Slurm native profiling (`--profile=task`, `profile_plot`), job scaling analysis. **Load for**: failed jobs, OOM, low memory/CPU efficiency, profiling, "why does my job crash".
-
-### AI agents
-
-- **`references/ai-agents.md`**: REANNZ rules for AI agents and coding assistants on Mahuika (supervision, no tunnels or independent logins, slow scoped polling, one session, data sharing, approval modes), the `mahuika-agents` install script and skills, Claude Code setup on a login node. **Load whenever you are an agent acting on Mahuika** (running commands, submitting jobs, polling), and for questions about using Claude Code, Codex, Copilot or other agents on the cluster.
 
 ### Access and connectivity
 

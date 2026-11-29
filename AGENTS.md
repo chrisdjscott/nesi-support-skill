@@ -26,7 +26,6 @@ A Claude Code / Agent SDK skill that teaches an agent how to use NeSI's Mahuika 
 ├── references/
 │   ├── sources.toml             # Canonical derivative-to-upstream mapping
 │   ├── access-and-login.md
-│   ├── ai-agents.md
 │   ├── containers.md
 │   ├── debugging-efficiency.md
 │   ├── filesystems.md
@@ -167,7 +166,7 @@ Current `LOCAL-NOTE` blocks:
 - **GPU types**: A100 SXM4 80 GB (milan, 4 per node, NVLink), A100 PCIe 40 GB (milan, 3 per node, no NVLink), RTX PRO 6000 (96 GB), H100 NVL (94 GB), L4 (24 GB). Slurm type strings are lower-case (`a100`, `pro_6000`, `h100`, `l4`); `a100` matches both A100 types, select with `--constraint=a100_80gb` or `a100_40gb`. P100, A40, and the genoa A100 40 GB were retired.
 - **Filesystem quotas**: `/home` 20 GB, `/nesi/project` 100 GB soft / 110 GB hard, `/nesi/nobackup` 2 TB, `nobackup` auto-cleans files untouched for 90 days. Cross-check with `Storage/Filesystems_and_Quotas.md` before changing.
 - **Slurm limits**: upstream `Job_Limits.md`, `Debug_QoS.md` and `Job_Prioritisation.md` render numbers from `support-docs/docs/assets/slurm-limits.json` via `support-docs/macro_hooks.py` (CPU counts there are hardware threads; the docs halve them). Read the JSON, not the Markdown templates, when checking limits. Debug QoS is currently 15 min, 1 job, 2 nodes, 168 cores, 512 GB, 2 GPUs.
-- **AI agent rules**: `references/ai-agents.md` mirrors `Software/AI_Agents/` and the REANNZ `mahuika-agents` repo. Re-check it whenever those change; the rules are binding on agents using this skill.
+- **AI agent rules**: upstream `Software/AI_Agents/` and `Announcements/AI_Agent_Rules.md` are deliberately not mapped. Agent rules change how every consuming agent behaves, so they will be added separately after testing against a real agent. Do not add a derivative for them during a routine reconcile.
 - **Toolchains**: `foss-2023a`, `intel-2022a`, etc. Newer toolchains appear yearly. Update `references/modules.md` when EasyBuild rolls one out.
 - **Example project code**: always `nesi99991`. Do not use real project codes.
 
