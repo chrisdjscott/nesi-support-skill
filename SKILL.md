@@ -1,5 +1,5 @@
 ---
-name: nesi-hpc
+name: nesi-support
 description: Run computational workloads on NeSI's Mahuika HPC cluster (operated by REANNZ). Covers SSH access, Slurm job submission, the module system, filesystems (/home, /nesi/project, /nesi/nobackup), GPU usage, parallel/MPI/OpenMP, Apptainer containers, debugging job efficiency, and per-application guides for 53 supported scientific packages. Use when a user asks how to submit a job to Mahuika, run software on NeSI, request GPUs, configure Slurm directives, manage storage on the cluster, or troubleshoot HPC job failures (OOM kills, low priority, missing modules).
 ---
 
