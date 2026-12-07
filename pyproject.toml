@@ -3,8 +3,8 @@ requires = ["hatchling"]
 build-backend = "hatchling.build"
 
 [project]
-name = "nesi-hpc-skill"
-version = "0.1.0"
+name = "nesi-support-skill"
+version = "0.2.0"
 description = "Claude Code / Agent SDK skill for NeSI's Mahuika HPC cluster (operated by REANNZ)."
 readme = "README.md"
 requires-python = ">=3.12"
@@ -26,21 +26,18 @@ Homepage = "https://github.com/chrisdjscott/nesi-support-skill"
 Repository = "https://github.com/chrisdjscott/nesi-support-skill"
 Issues = "https://github.com/chrisdjscott/nesi-support-skill/issues"
 
-# Discovered by a host agent via the `rse_agent.skills.nesi` entry-point group
-# (rse-agent) or `vdsai.skills.nesi` (the earlier vdsai assistant); the factory
-# returns this package's directory for a `SkillsCapability`.
+# Discovered by rse-agent via the `rse_agent.skills.nesi` entry-point group;
+# the factory returns the skill library inside this package.
 [project.entry-points."rse_agent.skills.nesi"]
-nesi-hpc = "nesi_hpc_skill:skill_dir"
-
-[project.entry-points."vdsai.skills.nesi"]
-nesi-hpc = "nesi_hpc_skill:skill_dir"
+nesi-support = "nesi_support_skill:skills_dir"
 
 [tool.hatch.build.targets.wheel]
-packages = ["src/nesi_hpc_skill"]
+packages = ["src/nesi_support_skill"]
 
+# The skill's folder name must match its `name:`, which a library scan checks.
 [tool.hatch.build.targets.wheel.force-include]
-"SKILL.md" = "nesi_hpc_skill/SKILL.md"
-"references" = "nesi_hpc_skill/references"
+"SKILL.md" = "nesi_support_skill/nesi-support/SKILL.md"
+"references" = "nesi_support_skill/nesi-support/references"
 
 [tool.hatch.build.targets.sdist]
 include = [

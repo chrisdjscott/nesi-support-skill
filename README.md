@@ -19,26 +19,26 @@ Drop `SKILL.md` and `references/` into the skills directory your agent reads fro
 
 | Agent / runtime | Target |
 | --- | --- |
-| Claude Code, project scope | `.claude/skills/nesi-hpc/` |
-| Claude Code, user scope | `~/.claude/skills/nesi-hpc/` |
-| Supported by many agents, project scope | `.agents/skills/nesi-hpc/` |
+| Claude Code, project scope | `.claude/skills/nesi-support/` |
+| Claude Code, user scope | `~/.claude/skills/nesi-support/` |
+| Supported by many agents, project scope | `.agents/skills/nesi-support/` |
 
 Pick one and copy:
 
 ```bash
 git clone https://github.com/chrisdjscott/nesi-support-skill.git
-mkdir -p ~/.claude/skills/nesi-hpc
-cp -r nesi-support-skill/SKILL.md nesi-support-skill/references ~/.claude/skills/nesi-hpc/
+mkdir -p ~/.claude/skills/nesi-support
+cp -r nesi-support-skill/SKILL.md nesi-support-skill/references ~/.claude/skills/nesi-support/
 ```
 
 Or symlink during development so edits in the repo show up immediately:
 
 ```bash
-ln -s "$PWD/nesi-support-skill/SKILL.md"   ~/.claude/skills/nesi-hpc/SKILL.md
-ln -s "$PWD/nesi-support-skill/references" ~/.claude/skills/nesi-hpc/references
+ln -s "$PWD/nesi-support-skill/SKILL.md"   ~/.claude/skills/nesi-support/SKILL.md
+ln -s "$PWD/nesi-support-skill/references" ~/.claude/skills/nesi-support/references
 ```
 
-The directory name under `skills/` is arbitrary, but `nesi-hpc` matches the `name:` in `SKILL.md` frontmatter and is the easiest to recognise later.
+The directory name under `skills/` is arbitrary, but `nesi-support` matches the `name:` in `SKILL.md` frontmatter and is the easiest to recognise later.
 
 ## Updating from upstream
 

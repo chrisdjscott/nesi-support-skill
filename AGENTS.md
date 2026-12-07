@@ -87,7 +87,7 @@ These are non-negotiable. The agent that consumes this skill is token-sensitive.
 
 ```yaml
 ---
-name: nesi-hpc
+name: nesi-support
 description: <single paragraph, ~50-80 words>
 ---
 ```
